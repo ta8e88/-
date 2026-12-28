@@ -27,7 +27,7 @@ jobs:
           enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: "เกมงู v.1 ดี"
+          path: .
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Verify deployed game page
