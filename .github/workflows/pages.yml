@@ -30,3 +30,11 @@ jobs:
           path: "เกมงู v.1 ดี"
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify deployed game page
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 "${PAGE_URL}index.html" \
+            | grep -q "Retro Snake 3D"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 "${PAGE_URL}game.js" >/dev/null
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 "${PAGE_URL}style.css" >/dev/null
