@@ -53,7 +53,7 @@ const ScoreManager = (function () {
     if (!container) return;
     const list = loadList();
     if (list.length === 0) {
-      container.innerHTML = '<p class="lb-empty">ยังไม่มีสกอร์ในเครื่อง</p>';
+      container.innerHTML = '<p class="lb-empty">ยังไม่มีสกอร์</p>';
       return;
     }
 
@@ -83,7 +83,7 @@ const ScoreManager = (function () {
     addScore(name, currentScore);
 
     if (saveBox) saveBox.classList.add("hidden");
-    if (statusEl) statusEl.textContent = "บันทึกสกอร์ลงเครื่องแล้ว!";
+    if (statusEl) statusEl.textContent = "บันทึกสกอร์";
     refreshAllLeaderboards();
   }
 
