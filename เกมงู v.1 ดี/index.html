@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Retro Snake 3D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app" aria-label="เกมงู 3D เต็มจอ">
+    <header class="topbar">
+      <div class="scores">
+        <div class="score-pill">
+          <span class="label">SCORE</span>
+          <span id="score" class="value">0</span>
+        </div>
+        <div class="score-pill">
+          <span class="label">BEST</span>
+          <span id="best" class="value">0</span>
+        </div>
+        <div class="score-pill">
+          <span class="label">SPD</span>
+          <span id="speed" class="value">1x</span>
+        </div>
+      </div>
+      <button id="btn-open-lb" type="button" class="btn-lb" aria-label="ดูอันดับสกอร์">🏆</button>
+      <button id="restart" type="button" class="btn-restart">RESTART</button>
+    </header>
+
+    <section class="stage" aria-label="กระดานเกม">
+      <div class="board-wrap">
+        <canvas id="game" width="320" height="320"></canvas>
+        <div id="gameover-overlay" class="gameover-overlay hidden" role="dialog" aria-live="assertive">
+          <p class="gameover-title">GAME OVER</p>
+          <p id="final-score" class="gameover-sub">SCORE: 0</p>
+          <div id="save-score-box" class="save-score-box">
+            <input id="player-name" type="text" maxlength="20" placeholder="ใส่ชื่อของคุณ..." />
+            <div class="save-actions">
+              <button id="btn-save-score" type="button" class="btn-save">บันทึก</button>
+              <button id="btn-cancel-score" type="button" class="btn-cancel">ยกเลิก</button>
+            </div>
+          </div>
+          <p id="save-status" class="save-status"></p>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+          <button id="overlay-restart" type="button" class="btn-restart btn-restart-lg">PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="ปุ่มควบคุมทิศทาง">
+      <div class="dpad" role="group" aria-label="ปุ่มทิศทาง">
+        <button type="button" class="dpad-btn dpad-up" data-dir="UP" aria-label="บน">▲</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="LEFT" aria-label="ซ้าย">◀</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="RIGHT" aria-label="ขวา">▶</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="DOWN" aria-label="ล่าง">▼</button>
+      </div>
+    </section>
+
+    <div id="leaderboard-modal" class="lb-modal hidden" role="dialog" aria-label="ตารางอันดับคะแนน">
+      <div class="lb-modal-card">
+        <h2 class="lb-modal-title">🏆 อันดับสกอร์สูงสุด</h2>
+        <div id="modal-leaderboard-list" class="leaderboard-list lb-modal-list"></div>
+        <button id="btn-close-lb" type="button" class="btn-cancel btn-close-modal">ปิด</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="scores.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
