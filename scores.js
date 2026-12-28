@@ -53,7 +53,7 @@ const ScoreManager = (function () {
     if (!container) return;
     const list = loadList();
     if (list.length === 0) {
-      container.innerHTML = '<p class="lb-empty">ยังไม่มีสกอร์</p>';
+      container.innerHTML = '<p class="lb-empty">iยังไม่มีสกอร์</p>';
       return;
     }
 
